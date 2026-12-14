@@ -36,7 +36,7 @@ public class UserMapper {
                 .name(request.getName())
                 .email(request.getEmail().toLowerCase().trim())
                 .password(request.getPassword())// it is encoded in service layer
-                .role(request.getRole()!=null?request.getRole(): Role.VIEWER)
+                .role(Role.VIEWER)
                 .status(UserStatus.ACTIVE)
                 .isDeleted(false)
                 .build();

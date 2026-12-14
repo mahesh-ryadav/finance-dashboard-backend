@@ -1,6 +1,6 @@
 package com.finance.dashboard.dto.request;
 
-import com.finance.dashboard.enums.Role;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -11,6 +11,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class RegisterRequest {
 
     @NotBlank(message = "Name is required")
@@ -25,10 +26,4 @@ public class RegisterRequest {
     @NotBlank(message = "Password is required")
     @Size(min=6,max = 50, message = "Password must be in 6 and 50 characters")
     private String password;
-
-
-
-    private Role role;
-
-
 }

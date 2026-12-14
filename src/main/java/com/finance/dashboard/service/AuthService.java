@@ -4,6 +4,7 @@ import com.finance.dashboard.dto.request.LoginRequest;
 import com.finance.dashboard.dto.request.RegisterRequest;
 import com.finance.dashboard.dto.response.AuthResponse;
 import com.finance.dashboard.entity.User;
+import com.finance.dashboard.enums.Role;
 import com.finance.dashboard.exception.DuplicateResourceException;
 import com.finance.dashboard.exception.ResourceNotFoundException;
 import com.finance.dashboard.exception.UserInactiveException;
@@ -40,6 +41,7 @@ public class AuthService {
 
         // Step 2: Map to entity
         User user = UserMapper.toEntity(request);
+        user.setRole(Role.VIEWER);
 
         // Step 3: Encode password
         user.setPassword(passwordEncoder.encode(request.getPassword()));
